@@ -26,7 +26,7 @@
   ]},
 { "hdr": "740", "dbg": true, "cmd": {"22": "4B04"}, "freq": 0.25,
   "signals": [
-    {"id": "DOKKER_VSS_740", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed"}
+    {"id": "DOKKER_VSS_740", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
   ]},
 { "hdr": "740", "dbg": true, "cmd": {"22": "4B06"}, "freq": 1,
   "signals": [
@@ -474,7 +474,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2050"}, "freq": 0.25,
   "signals": [
-    {"id": "DOKKER_VSS_7E0", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed"}
+    {"id": "DOKKER_VSS_7E0", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2051"}, "freq": 0.25,
   "signals": [
