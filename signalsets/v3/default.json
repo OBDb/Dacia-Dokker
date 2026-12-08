@@ -165,6 +165,10 @@
   "signals": [
     {"id": "DOKKER_ODO_KM", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer in km"}
   ]},
+{ "hdr": "743", "rax": "763", "din": "C0", "dbg": true, "cmd": {"22": "2006"}, "freq": 5,
+  "signals": [
+    {"id": "DOKKER_BAT_V_12_V", "path": "Battery", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "volts" }, "name": "BATTERY VOLTAGE 12 v"}
+  ]},
 { "hdr": "744", "dbg": true, "cmd": {"21": "04"}, "freq": 1,
   "signals": [
     {"id": "DOKKER_HEATING_RESISTOR", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Heating resistor type"}
@@ -319,6 +323,10 @@
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2007"}, "freq": 1,
   "signals": [
     {"id": "DOKKER_EST_OIL_T", "path": "Engine", "fmt": { "len": 16, "max": 6280.5, "min": -273, "div": 10, "add": -273, "unit": "celsius" }, "name": "Engine oil temperature, estimated", "suggestedMetric": "engineOilTemperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dbg": true, "cmd": {"22": "2008"}, "freq": 5,
+  "signals": [
+    {"id": "DOKKER_FUEL_T", "path": "Fuel", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273, "unit": "celsius" }, "name": "Fuel temperature"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "din": "C0", "dbg": true, "cmd": {"22": "2009"}, "freq": 1,
   "signals": [
@@ -564,6 +572,26 @@
   "signals": [
     {"id": "DOKKER_IDLE_ADAPT_CORR", "path": "Engine", "fmt": { "len": 16, "max": -0.0313, "min": -1024, "div": 32, "add": -1024, "sign": true, "unit": "newtonMeters" }, "name": "Idle adaptive correction"}
   ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "20AA"}, "freq": 1,
+  "signals": [
+    {"id": "DOKKER_MASTERVAC_P_7E0", "path": "Engine", "fmt": { "len": 8, "max": 12750, "mul": 50, "unit": "unknown" }, "name": "Mastervac pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "20AC"}, "freq": 1,
+  "signals": [
+    {"id": "DOKKER_MASTERVAC_P_SENS_V", "path": "Battery", "fmt": {"bix": 6, "len": 2, "max": 3, "unit": "scalar" }, "name": "Mastervac pressure sensor voltage"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "20D0"}, "freq": 1,
+  "signals": [
+    {"id": "DOKKER_RICHNESS_REGULATION_PROGRAMMING", "path": "Engine", "fmt": { "len": 16, "max": 1.33, "div": 98304, "add": 0.666667, "unit": "scalar" }, "name": "Richness regulation programming gain"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "20D1"}, "freq": 1,
+  "signals": [
+    {"id": "DOKKER_RICHNESS_REGULATION_7E0", "path": "Engine", "fmt": { "len": 16, "max": 0.0999, "min": -0.1, "mul": 0.0000030518, "add": -0.1, "unit": "milliseconds" }, "name": "Richness regulation programming offset"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dbg": true, "cmd": {"22": "20DC"}, "freq": 1,
+  "signals": [
+    {"id": "DOKKER_SWIRL_FLAP", "path": "Engine", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "offon" }, "name": "With swirl flap"}
+  ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "210E"}, "freq": 1,
   "signals": [
     {"id": "DOKKER_ENGINE_ROT_COUNT", "path": "Engine", "fmt": { "len": 32, "max": 4294.9672, "div": 1000000, "unit": "scalar" }, "name": "Engine rotation count"}
@@ -633,6 +661,10 @@
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "219B"}, "freq": 0.25,
   "signals": [
     {"id": "DOKKER_MAX_VSS", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Maximum vehicle speed"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "21BC"}, "freq": 1,
+  "signals": [
+    {"id": "DOKKER_LAST_ADAPTIVE", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Last adaptive value programmed"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2222"}, "freq": 1,
   "signals": [
@@ -802,6 +834,10 @@
   "signals": [
     {"id": "DOKKER_DN_OXYGEN_SENS_7E0", "path": "Engine", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Downstream oxygen sensor"}
   ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "24C3"}, "freq": 1,
+  "signals": [
+    {"id": "DOKKER_BOOST_P_WASTEGATE_CTRL", "path": "Engine", "fmt": { "len": 16, "max": 50, "min": -49.99, "mul": 20, "div": 13107, "add": -49.999237, "unit": "percent" }, "name": "Boost pressure wastegate control"}
+  ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "24C4"}, "freq": 1,
   "signals": [
     {"id": "DOKKER_O2_UP_HEAT_DELAY", "path": "Engine", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "O2 sensor heating delay, upstream"}
@@ -845,6 +881,22 @@
 { "hdr": "7E0", "rax": "7E8", "din": "C0", "dbg": true, "cmd": {"22": "2573"}, "freq": 1,
   "signals": [
     {"id": "DOKKER_DOUBLE_LOOP_ADAPTIVE", "path": "Engine", "fmt": { "len": 16, "max": 0.333, "min": -0.333, "div": 98304, "add": -0.333333, "unit": "scalar" }, "name": "Double loop adaptive"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "25C5"}, "freq": 1,
+  "signals": [
+    {"id": "DOKKER_TURBO_POS_SETPOINT", "path": "Engine", "fmt": { "len": 16, "max": 327, "min": -327, "div": 100, "add": -327.68, "unit": "percent" }, "name": "Turbo position set point"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "25C6"}, "freq": 1,
+  "signals": [
+    {"id": "DOKKER_TURBO_WASTEGATE_VLV", "path": "Engine", "fmt": { "len": 16, "max": 3198, "mul": 61, "div": 1250, "unit": "percent" }, "name": "Turbo wastegate valve position"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "25CA"}, "freq": 1,
+  "signals": [
+    {"id": "DOKKER_LAST_OFFSET_VLV", "path": "Engine", "fmt": { "len": 16, "max": 3198, "mul": 61, "div": 1250, "unit": "percent" }, "name": "Last offset valve closed"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "25D3"}, "freq": 1,
+  "signals": [
+    {"id": "DOKKER_FIRST_OFFSET_VLV", "path": "Engine", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "offon" }, "name": "First offset valve closed"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "din": "C0", "dbg": true, "cmd": {"22": "25D6"}, "freq": 1,
   "signals": [
@@ -1041,6 +1093,10 @@
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "F454"}, "freq": 1,
   "signals": [
     {"id": "DOKKER_EVAPORATION_SYSTEM_P_7E0", "path": "Engine", "fmt": { "len": 16, "max": 327, "min": -327, "div": 100, "sign": true, "unit": "unknown" }, "name": "Evaporation system pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "FD2A"}, "freq": 5,
+  "signals": [
+    {"id": "DOKKER_HEATED_OXYGEN_SENS_T", "path": "Engine", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Heated oxygen sensor temperature signal"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "FD81"}, "freq": 1,
   "signals": [
